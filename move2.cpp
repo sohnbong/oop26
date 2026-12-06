@@ -5,9 +5,11 @@ using namespace std;
 
 class X {
   int* data;
+  int id;
 
 public:
-  X(int val) { data=new int; *data=val; } // Constructor
+  X(int val) { cout << "Regular Constructor!\n"; 
+               data=new int;   *data=val;   id=val*100; } // Constructor
   X(const X& other); // Copy Constructor
   X(X&& other);      // Move Constructor
   ~X() { delete data; } // Destructor
@@ -24,6 +26,7 @@ X::X(const X& other)
     data=new int;
     *data = *other.data;
   } else data=nullptr;
+  id=other.id;
 }
 
 X& X::operator=(const X& other)
@@ -37,6 +40,7 @@ X& X::operator=(const X& other)
     } else newdata=nullptr;
     if (data) delete data;
     data=newdata;
+    id=other.id;
   }
   return *this;
 }
@@ -45,7 +49,9 @@ X::X(X&& other)
 {
   std::cout << "Move Constructor!\n";
   data=other.data; 
+  id=other.id;
   other.data=nullptr;
+  other.id=0;
 }
 
 X& X::operator=(X&& other)
@@ -54,24 +60,26 @@ X& X::operator=(X&& other)
   if (this != &other) {
     if (data) delete data;
     data = other.data;
+    id=other.id;
     other.data = nullptr;
+    other.id=0;
   }
   return *this;
 }
 
 int main()
 {
-  X a(10);
-  X b(a);
+  X a(10);            // Regular Constructor
+  X b(a);             // Copy Constructor
   a.set(20);
 
-  X c=a;
-  X g(30);
-  g=a;
-  X d(std::move(a));
-  X e=std::move(b);
-  X f(40);
-  f = std::move(c);
+  X c=a;              // Copy Constructor
+  X g(30);            // Regular Constructor
+  g=a;                // Assignment Operator 
+  X d(std::move(a));  // Move Constructor
+  X e=std::move(b);   // Move Constructor
+  X f(40);            // Regular Constructor
+  f = std::move(c);   // Move Assignment Operator
   cout << "a:" << a.get() << std::endl;
   cout << "b:" << b.get() << std::endl;
   cout << "c:" << c.get() << std::endl;
