@@ -33,5 +33,11 @@ int main()
 
 	entity3->print("entity3");
 	entity4->print("entity4");
+
+	std::unique_ptr<Entity[]> entityArr = std::make_unique<Entity[]>(3); 
+	//auto entityArr = std::make_unique<Entity[]>(3);
+	entityArr[0].print("entityArr[0]");
+	entityArr[1].print("entityArr[1]");
+	entityArr[2].print("entityArr[2]");
 	return 0;
 }
